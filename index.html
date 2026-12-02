@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoneyWise – Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EEF2;--surf:#fff;--ink:#14213D;--mute:#5B6678;--line:#E2E8EE;--main:#0E8F7E;--main2:#D6F2ED;--sun:#FFC857;--bad:#D64550;--phone:#F6F8FA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B111C;--surf:#182235;--ink:#EAF0F7;--mute:#9BA8BB;--line:#2A3750;--main:#3CC7B3;--main2:#143A3A;--phone:#111A2A;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px 12px 32px;min-height:100vh}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.top b{font-size:15px;margin-right:6px}
+.seg{display:flex;background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:600 13px inherit;font-family:inherit;padding:7px 14px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff}
+.phone{width:100%;max-width:390px;height:760px;max-height:calc(100vh - 90px);min-height:600px;background:var(--phone);border:1px solid var(--line);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 20px 50px rgba(20,33,61,.18)}
+.scr{flex:1;overflow-y:auto;padding:20px 18px 12px}
+h1{font-size:20px;margin:0 0 2px;font-weight:800}h2{font-size:15px;margin:18px 0 8px;font-weight:800}
+.sub{color:var(--mute);font-size:13px;margin:0}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:18px;margin:14px 0}
+.hero small{opacity:.7}.hero .big{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.lim{height:8px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:12px;overflow:hidden}
+.lim i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .4s}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--main);transition:width .4s}
+.bar i.warn{background:var(--sun)}.bar i.over{background:var(--bad)}
+nav{display:flex;border-top:1px solid var(--line);background:var(--surf)}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 11px inherit;font-family:inherit;padding:10px 0 12px;cursor:pointer}
+nav button svg{display:block;margin:0 auto 3px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.on{color:var(--main)}
+.btn{border:0;background:var(--main);color:#fff;font:700 14px inherit;font-family:inherit;padding:12px 16px;border-radius:12px;cursor:pointer;width:100%}
+.btn.ghost{background:var(--main2);color:var(--main)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+input[type=number],select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 16px inherit;font-family:inherit;margin:6px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 12px;border-radius:99px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.chips button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.tx{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--main);font-weight:700}
+.tog{appearance:none;width:44px;height:26px;background:var(--line);border-radius:99px;position:relative;cursor:pointer;transition:.2s;flex:none}
+.tog:checked{background:var(--main)}.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tog:checked::after{left:21px}
+.toast{position:absolute;left:14px;right:14px;top:14px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:14px;font-weight:600;transform:translateY(-90px);transition:transform .35s;z-index:5}
+.toast.show{transform:none}
+.tag{display:inline-block;background:var(--sun);color:#14213D;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.edu{border-left:4px solid var(--main);}
+.edu.done{opacity:.6}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>MoneyWise</b>
+<div class="seg" role="group" aria-label="Pilih peran"><button id="r1" class="on" onclick="setRole('anak')">Mahasiswa</button><button id="r2" onclick="setRole('ortu')">Orang tua</button></div></div>
+<div class="phone">
+<div class="toast" id="toast" role="status"></div>
+<div class="scr" id="scr"></div>
+<nav id="nav"></nav>
+</div>
+<p class="sub" style="margin-top:12px;text-align:center">Prototype untuk dilihat. Data contoh, tidak terhubung ke bank.</p>
+<script>
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const S={role:"anak",tab:"home",saldo:1250000,limitHarian:100000,akses:true,freq:"Mingguan",
+ cats:[{k:"Kebutuhan",pct:50,spent:310000},{k:"Keinginan",pct:30,spent:190000},{k:"Dana cadangan",pct:20,spent:0}],
+ budget:1000000,week:[45000,80000,30000,95000,60000,20000,0],tx:[
+ {t:"Makan siang kantin",c:"Kebutuhan",a:-22000},{t:"Kopi susu",c:"Keinginan",a:-18000},{t:"Transfer mingguan dari Ibu",c:"Masuk",a:500000}],
+ notif:[{t:"Pembayaran kantin kampus",a:22000},{t:"Pembayaran kopi",a:18000}],
+ lessons:[{t:"Aturan 50/30/20",d:"Bagi uang masuk: 50% kebutuhan, 30% keinginan, 20% cadangan.",done:false},{t:"Kenapa mencatat itu penting",d:"Pengeluaran kecil harian sering jadi pos terbesar di akhir bulan.",done:false},{t:"Beda butuh dan ingin",d:"Tanya dulu: kalau tidak dibeli, apakah kegiatan saya terganggu?",done:false}],pick:"Kebutuhan"};
+const ic={home:'<path d="M3 11l9-8 9 8v10H3z"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',plan:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',learn:'<path d="M3 6l9-3 9 3-9 3zM7 10v5c0 2 10 2 10 0v-5"/>',kids:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',send:'<path d="M3 12l18-8-7 17-3-7z"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>'};
+const tabs={anak:[["home","Beranda"],["add","Catat"],["plan","Anggaran"],["learn","Belajar"]],ortu:[["kids","Anak"],["send","Mutasi"],["bell","Notifikasi"]]};
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+function setRole(r){S.role=r;S.tab=tabs[r][0][0];r1.classList.toggle("on",r=="anak");r2.classList.toggle("on",r=="ortu");render()}
+function go(t){S.tab=t;render()}
+const spentToday=()=>S.week[6];
+function chart(){const m=Math.max(...S.week,1),d=["S","S","R","K","J","S","H"];
+ return '<svg viewBox="0 0 280 110" width="100%" role="img" aria-label="Pengeluaran 7 hari terakhir">'+S.week.map((v,i)=>{const h=v/m*72;return `<rect x="${i*40+8}" y="${82-h}" width="24" height="${h}" rx="6" fill="${i==6?'var(--sun)':'var(--main)'}"/><text x="${i*40+20}" y="102" text-anchor="middle" font-size="11" fill="var(--mute)">${d[i]}</text>`}).join("")+'</svg>'}
+function totalSpent(){return S.cats.reduce((a,c)=>a+c.spent,0)}
+function bars(){return S.cats.map(c=>{const cap=S.budget*c.pct/100,p=Math.min(c.spent/cap*100,100),cl=c.spent>cap?"over":c.spent>cap*.8?"warn":"";
+ return `<div class="card"><div class="row"><b>${c.k}</b><span class="sub">${c.pct}% · ${rp(c.spent)} / ${rp(cap)}</span></div><div class="bar"><i class="${cl}" style="width:${p}%"></i></div></div>`}).join("")}
+const views={
+home:()=>`<h1>Halo, Rina</h1><p class="sub">Akses orang tua: ${S.akses?"aktif":"nonaktif"}</p>
+<div class="hero"><small>Saldo</small><div class="big">${rp(S.saldo)}</div><div class="row" style="margin-top:10px"><small>Dipakai hari ini</small><small>${rp(spentToday())} / ${rp(S.limitHarian)}</small></div><div class="lim"><i style="width:${Math.min(spentToday()/S.limitHarian*100,100)}%"></i></div></div>
+<h2>Pengeluaran 7 hari terakhir</h2><div class="card">${chart()}</div>
+<h2>Transaksi terbaru</h2><div class="card">${S.tx.slice(0,5).map(x=>`<div class="tx"><div>${x.t}<div class="sub">${x.c}</div></div><span class="${x.a<0?'neg':'pos'}">${x.a<0?'-':'+'}${rp(Math.abs(x.a))}</span></div>`).join("")}</div>`,
+add:()=>`<h1>Catat pengeluaran</h1><p class="sub">Grafik dan anggaran langsung ikut berubah.</p>
+<label for="amt" style="display:block;margin-top:14px;font-weight:700">Jumlah</label><input id="amt" type="number" inputmode="numeric" placeholder="25000">
+<label for="note" style="font-weight:700">Untuk apa</label><input id="note" type="text" placeholder="Contoh: print tugas" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 16px inherit;margin:6px 0 10px">
+<div style="font-weight:700">Kategori</div><div class="chips" style="margin-top:6px">${["Kebutuhan","Keinginan"].map(k=>`<button class="${S.pick==k?'on':''}" onclick="S.pick='${k}';render()">${k}</button>`).join("")}</div>
+<button class="btn" onclick="addTx()">Simpan pengeluaran</button>`,
+plan:()=>`<h1>Anggaran bulanan</h1><p class="sub">Total ${rp(S.budget)} · terpakai ${rp(totalSpent())}</p>
+<h2>Pembagian uang otomatis</h2><p class="sub">Setiap uang masuk dibagi sesuai persentase ini.</p>
+<div style="margin-top:10px">${bars()}</div>
+<button class="btn ghost" onclick="receive(500000,'Simulasi uang masuk')">Simulasikan uang masuk Rp500.000</button>`,
+learn:()=>`<h1>Belajar keuangan</h1><p class="sub">${S.lessons.filter(l=>l.done).length} dari ${S.lessons.length} materi selesai</p><div style="margin-top:12px">${S.lessons.map((l,i)=>`<div class="card edu ${l.done?'done':''}"><b>${l.t}</b><p class="sub" style="margin:4px 0 10px">${l.d}</p><button class="btn ghost" onclick="S.lessons[${i}].done=!S.lessons[${i}].done;render()">${l.done?'Tandai belum selesai':'Tandai selesai'}</button></div>`).join("")}
+<div class="card"><b>Tabungan dan deposito</b> <span class="tag">Segera hadir</span><p class="sub" style="margin:4px 0 0">Pengembangan tahap berikutnya.</p></div></div>`,
+kids:()=>`<h1>Rina</h1><p class="sub">Saldo ${rp(S.saldo)} · terpakai hari ini ${rp(spentToday())}</p>
+<div class="card" style="margin-top:14px"><div class="row"><div><b>Akses orang tua</b><div class="sub">Lihat catatan dan anggaran anak</div></div><input class="tog" type="checkbox" aria-label="Akses orang tua" ${S.akses?"checked":""} onchange="S.akses=this.checked;toast(S.akses?'Akses diaktifkan':'Akses dinonaktifkan')"></div></div>
+<div class="card"><div class="row"><b>Limit pengeluaran harian</b><b id="lv">${rp(S.limitHarian)}</b></div><input type="range" min="20000" max="300000" step="10000" value="${S.limitHarian}" style="width:100%;margin-top:10px" aria-label="Limit harian" oninput="S.limitHarian=+this.value;lv.textContent=rp(S.limitHarian)" onchange="toast('Limit diubah menjadi '+rp(S.limitHarian))"></div>
+<h2>Anggaran anak</h2>${bars()}`,
+send:()=>`<h1>Kirim uang</h1><p class="sub">Mutasi berkala masuk ke saldo Rina dan dibagi otomatis.</p>
+<div class="card" style="margin-top:14px"><label for="fr" style="font-weight:700">Jadwal kirim</label><select id="fr" onchange="S.freq=this.value;toast('Jadwal: '+S.freq)">${["Harian","Mingguan","Bulanan"].map(f=>`<option ${S.freq==f?'selected':''}>${f}</option>`).join("")}</select>
+<label for="nom" style="font-weight:700">Nominal</label><input id="nom" type="number" value="500000"><button class="btn" onclick="receive(+nom.value||0,'Transfer dari orang tua')">Kirim sekarang</button></div>`,
+bell:()=>`<h1>Notifikasi pembayaran</h1><p class="sub">Aktivitas Rina secara langsung.</p><div class="card" style="margin-top:14px">${S.notif.length?S.notif.map(n=>`<div class="tx"><div>${n.t}</div><span class="neg">-${rp(n.a)}</span></div>`).join(""):'<p class="sub">Belum ada pembayaran.</p>'}</div>`};
+function addTx(){const a=+amt.value;if(!a||a<=0){toast("Isi jumlah pengeluaran dulu");return}
+ if(spentToday()+a>S.limitHarian){toast("Ditolak: melebihi limit harian "+rp(S.limitHarian));return}
+ if(a>S.saldo){toast("Saldo tidak cukup");return}
+ const c=S.cats.find(x=>x.k==S.pick),cap=S.budget*c.pct/100,before=c.spent;c.spent+=a;S.saldo-=a;S.week[6]+=a;
+ const t=note.value||"Pengeluaran";S.tx.unshift({t,c:S.pick,a:-a});S.notif.unshift({t,a});
+ if(c.spent>cap)toast("Anggaran "+c.k+" terlewati");else if(c.spent>cap*.8&&before<=cap*.8)toast("Anggaran "+c.k+" hampir habis (80%)");else toast("Tersimpan. Orang tua menerima notifikasi");
+ S.tab="home";render()}
+function receive(n,l){if(n<=0)return;S.saldo+=n;S.tx.unshift({t:l,c:"Masuk",a:n});
+ S.cats.forEach(c=>{});toast(rp(n)+" masuk, dibagi 50/30/20");render()}
+function render(){scr.innerHTML=views[S.tab]();nav.innerHTML=tabs[S.role].map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ic[k]}</svg>${l}</button>`).join("");scr.scrollTop=0}
+render();
+</script>
+</body>
+</html>
